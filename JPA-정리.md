@@ -36,11 +36,11 @@ public class Member {
 3. MemberMapper.xml 작성 
 ```
 <resultMap id="memberMap" ...>
-		<result property="memberUsid" .... />
-		<result property="memberName" .... />
-		<result property="profileImageUrl" .... />
-		<result property="registerDate" .... />
-	</resultMap>
+	<result property="memberUsid" .... />
+	<result property="memberName" .... />
+	<result property="profileImageUrl" .... />
+	<result property="registerDate" .... />
+</resultMap>
 
 <insert id="insertMember ...>
 INSERT INTO `community`.`member`
@@ -56,7 +56,7 @@ VALUES ('member_usid',
         );
 </insert>
 <select id="selectMember" resultMap="memberMap" ...>
-        SELECT
+ SELECT
   `member_usid`,
   `member_name`,
   `profile_image_url`,
@@ -103,7 +103,9 @@ public interface MemberRepository extends JpaRepository<Member, Long>{
 
 }
 ```
-3. 사용법 
+**끝**
+
+사용법
 ```
 //조회
 List<Member> members = repository.findAll(); 
@@ -123,7 +125,7 @@ repository.save(member);
 ```
 
 * Member 에 이메일 주소가 추가 된다면? 
-    - mybatis : Member Class 를 수정 후 Mapper 를 모두 수정 
+    - mybatis : Member Class 를 수정 후 Mapper 의 쿼리를 모두 찾아 수정 
     - JPA : Member class 에 이메일 주소만 추가하면 끝 
 * mybatis 의 단점 
     - type safe 하지 않고, 
