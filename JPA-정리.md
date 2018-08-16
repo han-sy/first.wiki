@@ -11,9 +11,9 @@
 **단점**
 * **아주 높은 러닝커브** RDBMS 를 잘 이해하고 있어도 이해해야 하는 부분이 많다. 
 * RDBMS 에서 가능한 몇몇 기능들이 사용불가 
-** ex) select/from 절에서 subquery 불가능
-**      left join에서 ON 절 불가능(fetch join 일 경우)
-** 해결방법 => native query 를 사용한다. mybatis 와 병행사용도 가능 
+    - ex) select/from 절에서 subquery 불가능
+    - left join에서 ON 절 불가능(fetch join 일 경우)
+    - 해결방법 => native query 를 사용한다. mybatis 와 병행사용도 가능 
 
 **mybatis 와 비교** 
 
@@ -130,4 +130,4 @@ repository.save(member);
     - 실수하는 확률이 높고,
     - 수정해야 하는 코드가 많고,
     - 단순 CRUD 코드가 반복된다. 
-
+* JPA 를 사용하면 생산성을 높일수 있다. 
