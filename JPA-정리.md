@@ -15,7 +15,8 @@
 **      left join에서 ON 절 불가능(fetch join 일 경우)
 ** 해결방법 => native query 를 사용한다. mybatis 와 병행사용도 가능 
 
-**mybatis 와 비교**
+**mybatis 와 비교** 
+
 Member CRUD 를 만든다고 가정 
 * mybatis
 1. Model 객체 생성 
@@ -79,5 +80,54 @@ LIMIT 0, 1000;
 </delete>
 ```
 
+* JPA + Spring Data
+1. Model 생성 
+```
+@Entity
+@Table(name="member")
+public class Member {
+	@Id
+	private long memberUsid;
 
+	private String memberName;
+
+	private String profileImageUrl;
+
+	@Temporal(TemporalType.TIMESTAMP)
+	private Date registerDate = new Date();
+}
+```
+2. JpaRepository interface 생성 
+```
+public interface MemberRepository extends JpaRepository<Member, Long>{
+
+}
+```
+3. 사용법 
+```
+//조회
+List<Member> members = repository.findAll(); 
+
+//추가 
+Member member = new Member(...); 
+repository.save(member); 
+
+//삭제 
+Member member = repository.findById("아이디"); 
+repository.delete(member); 
+
+//수정 
+Member member = repository.findById("아이디"); 
+member.setName("새이름"); 
+repository.save(member); 
+```
+
+* Member 에 이메일 주소가 추가 된다면? 
+    - mybatis : Member Class 를 수정 후 Mapper 를 모두 수정 
+    - JPA : Member class 에 이메일 주소만 추가하면 끝 
+* mybatis 의 단점 
+    - type safe 하지 않고, 
+    - 실수하는 확률이 높고,
+    - 수정해야 하는 코드가 많고,
+    - 단순 CRUD 코드가 반복된다. 
 
